@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.db.supabase import SupabaseClient
+from app.api.routes.image_routes import router as image_router
 from contextlib import asynccontextmanager
 import sys
-import logging  
+import logging
 
 # Configure logging
 logging.basicConfig(
@@ -53,6 +54,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Include routers
+app.include_router(image_router, prefix="/api", tags=["images"])
 
 
 @app.get("/")
